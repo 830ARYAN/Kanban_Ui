@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.column {
+    background-color: #e0e0e0;
+    border-radius: 8px;
+    min-height: 500px;
+}
+
+.column-header {
+    padding: 12px 16px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.column-header h2 {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-count {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.add-card-btn {
+    background-color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.add-card-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.add-card-section {
+    padding: 12px 16px;
+}
+
+.add-card-text-btn {
+    background: transparent;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.add-card-text-btn:hover {
+    color: #333;
+}
+
+.cards-container {
+    padding: 0 16px 16px 16px;
+    min-height: 200px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: move;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: relative;
+    border-left: 3px solid;
+}
+
+.card.dragging {
+    opacity: 0.5;
+}
+
+.card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.card-title {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: text;
+}
+
+.card-title:focus {
+    outline: none;
+    border-color: #1E88E5;
+    background-color: #f9f9f9;
+}
+
+.card-icon {
+    width: 16px;
+    height: 16px;
+    background-color: #e0e0e0;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.delete-btn {
+    background-color: transparent;
+    border: none;
+    color: #f44336;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+}
+
+/* Column-specific card border colors */
+[data-column="todo"] .card {
+    border-left-color: #1E88E5;
+}
+
+[data-column="inprogress"] .card {
+    border-left-color: #FB8C00;
+}
+
+[data-column="done"] .card {
+    border-left-color: #43A047;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .column {
+        min-height: auto;
+    }
+
+    .column-header h2 {
+        font-size: 14px;
+    }
+
+    .card {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .kanban-board {
+        gap: 12px;
+    }
+
+    .column-header {
+        padding: 10px 12px;
+    }
+
+    .add-card-section {
+        padding: 10px 12px;
+    }
+
+    .cards-container {
+        padding: 0 12px 12px 12px;
+    }
+}

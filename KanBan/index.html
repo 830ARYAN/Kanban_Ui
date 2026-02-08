@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="kanban-board">
+        <!-- Todo Column -->
+        <div class="column" data-column="todo">
+            <div class="column-header" style="background-color: #1E88E5;">
+                <h2>Todo <span class="card-count" id="todo-count">3</span></h2>
+                <button class="add-card-btn" onclick="addNewCard('todo')">+</button>
+            </div>
+            <div class="add-card-section">
+                <button class="add-card-text-btn" onclick="addNewCard('todo')">
+                    + Add Card
+                </button>
+            </div>
+            <div class="cards-container" id="todo-cards" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <!-- Cards will be added here -->
+            </div>
+        </div>
+
+        <!-- In Progress Column -->
+        <div class="column" data-column="inprogress">
+            <div class="column-header" style="background-color: #FB8C00;">
+                <h2>In Progress <span class="card-count" id="inprogress-count">3</span></h2>
+                <button class="add-card-btn" onclick="addNewCard('inprogress')">+</button>
+            </div>
+            <div class="add-card-section">
+                <button class="add-card-text-btn" onclick="addNewCard('inprogress')">
+                    + Add Card
+                </button>
+            </div>
+            <div class="cards-container" id="inprogress-cards" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <!-- Cards will be added here -->
+            </div>
+        </div>
+
+        <!-- Done Column -->
+        <div class="column" data-column="done">
+            <div class="column-header" style="background-color: #43A047;">
+                <h2>Done <span class="card-count" id="done-count">2</span></h2>
+                <button class="add-card-btn" onclick="addNewCard('done')">+</button>
+            </div>
+            <div class="add-card-section">
+                <button class="add-card-text-btn" onclick="addNewCard('done')">
+                    + Add Card
+                </button>
+            </div>
+            <div class="cards-container" id="done-cards" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <!-- Cards will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
